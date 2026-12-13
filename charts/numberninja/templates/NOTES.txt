@@ -13,6 +13,13 @@ The application should be accessible at:
 - Frontend: http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/
 - Backend API: http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/api/
 
+{{- else if .Values.httpRoute.enabled }}
+The application is exposed through a Gateway API HTTPRoute:
+{{- range $host := .Values.httpRoute.hostnames }}
+  * https://{{ $host }}/
+  * https://{{ $host }}/api/
+{{- end }}
+
 {{- else if contains "NodePort" .Values.service.type }}
 Get the application URLs by running these commands:
   export NODE_PORT_FRONTEND=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "numberninja.fullname" . }}-frontend)
