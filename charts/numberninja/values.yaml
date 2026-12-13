@@ -60,6 +60,27 @@ ingress:
           service: frontend
   tls: []
 
+# Gateway API HTTPRoute (alternative to the Ingress above). Requires the
+# Gateway API CRDs and a Gateway to attach to.
+httpRoute:
+  enabled: false
+  annotations: {}
+  # Gateways (and optionally listeners) this route attaches to. Required
+  # when enabled, e.g.:
+  #   - name: my-gateway
+  #     namespace: gateway-system
+  #     sectionName: https
+  parentRefs: []
+  hostnames: []
+  # service is "backend" or "frontend"; the most specific prefix wins.
+  paths:
+    - path: /api
+      type: PathPrefix
+      service: backend
+    - path: /
+      type: PathPrefix
+      service: frontend
+
 resources:
   backend:
     limits:
